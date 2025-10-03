@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BEAM Pods — Structured, AI‑Powered Learning Environments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Reveal.js CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/reveal.css" />
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@5/dist/theme/white.css" id="theme" />
+  <script src="https://unpkg.com/reveal.js@5/dist/reveal.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --beam-gold:#FFC93C;   /* Beam Yellow/Gold */
+      --pod-blue:#1F3A8A;    /* Pod Blue */
+      --growth-green:#2BB673;/* Growth Green */
+      --accent-purple:#7C3AED;/* Accent Purple */
+      --ink:#0b1020;
+    }
+
+    .reveal{
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+      color: var(--ink);
+    }
+    .reveal h1, .reveal h2, .reveal h3{
+      font-family: Montserrat, Poppins, sans-serif;
+      letter-spacing: .2px;
+      line-height: 1.1;
+    }
+
+    /* Branded utilities */
+    .brand-title{
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+    .tagline{font-size:1.2rem; opacity:.9}
+    .pill{display:inline-block;padding:.35em .7em;border-radius:999px;font-size:.6em;font-weight:700;letter-spacing:.06em;background:var(--pod-blue);color:white}
+    .gold{color:var(--beam-gold)}
+    .blue{color:var(--pod-blue)}
+    .green{color:var(--growth-green)}
+    .purple{color:var(--accent-purple)}
+
+    /* Cards & layout */
+    .grid{display:grid;gap:1.2rem}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:1.1rem;box-shadow:0 10px 25px -12px rgba(31,58,138,.25)}
+    .muted{opacity:.85}
+
+    /* Logo mark */
+    .logo-mark{width:120px;height:120px;border-radius:50%;background:radial-gradient(65% 65% at 50% 50%, #fff 0%, #f9fafb 55%, #eef2ff 100%);position:relative;border:3px solid rgba(31,58,138,.15)}
+    .logo-beam{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);width:110px;height:14px;background:linear-gradient(90deg,var(--beam-gold),#ffd76c);border-radius:12px;box-shadow:0 6px 18px rgba(255,201,60,.55)}
+    .logo-sparks span{position:absolute;width:10px;height:10px;background:var(--accent-purple);border-radius:50%;filter:blur(.2px)}
+    .logo-sparks span:nth-child(1){left:10px;top:18px}
+    .logo-sparks span:nth-child(2){right:16px;bottom:18px;background:var(--growth-green)}
+    .logo-sparks span:nth-child(3){right:8px;top:8px;background:var(--beam-gold)}
+
+    /* Highlight blocks */
+    .highlight{background:linear-gradient(180deg, rgba(255,201,60,.2), rgba(255,201,60,.05));border:1px solid rgba(255,201,60,.6);padding:1rem;border-radius:16px}
+
+    /* Footer ribbon */
+    .ribbon{position:fixed;right:20px;bottom:16px;background:var(--pod-blue);color:#fff;padding:.45rem .75rem;border-radius:999px;font-size:.7rem;letter-spacing:.08em;z-index:1}
+
+    /* Lists */
+    .reveal ul {list-style: none; padding-left: 0}
+    .reveal ul li{position:relative;padding-left:1.4em;margin:.45em 0}
+    .reveal ul li:before{content:"";position:absolute;left:0;top:.45em;width:.7em;height:.7em;background:var(--beam-gold);border-radius:50%;box-shadow:0 0 0 3px rgba(255,201,60,.18)}
+
+    /* Section backgrounds */
+    section[data-background="pod"]{background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,.08), transparent 60%), radial-gradient(1000px 500px at 90% 90%, rgba(31,58,138,.08), transparent 60%)}
+
+    /* Callout */
+    .callout{border-left:6px solid var(--accent-purple);padding:.75rem 1rem;background:#faf5ff;border-radius:8px}
+
+    .byline{font-size:.8rem;opacity:.65}
+    /* ==== Responsive Enhancements ==== */
+    /* Fluid type scale */
+    .reveal { font-size: clamp(16px, 1.5vw, 22px); }
+    .reveal h1 { font-size: clamp(36px, 5.2vw, 64px); }
+    .reveal h2 { font-size: clamp(28px, 3.8vw, 44px); }
+    .reveal h3 { font-size: clamp(20px, 2.6vw, 28px); }
+    .tagline { font-size: clamp(16px, 2.2vw, 22px); }
+    .pill { font-size: clamp(.58rem, 1.3vw, .72rem); }
+
+    /* Make cards and logo scale gracefully */
+    .card{ padding: clamp(12px, 2vw, 18px); }
+    .logo-mark{ width: clamp(72px, 10vw, 120px); height: clamp(72px, 10vw, 120px); }
+    .logo-beam{ width: 88%; height: 12px; }
+
+    /* Define missing grid-4 helper and tighten gaps on small screens */
+    .grid-4{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+    @media (max-width: 1200px){
+      .grid{ gap: 1rem; }
+    }
+
+    @media (max-width: 900px){
+      .grid-2, .grid-3, .grid-4{ grid-template-columns: 1fr; }
+      .reveal .slides{ padding: 0 10px; }
+      .ribbon{ display:none; }
+      .reveal .slide-number{ font-size: 10px; opacity: .6 }
+    }
+
+    @media (max-width: 600px){
+      .muted{ opacity: .95 }
+      .card{ box-shadow: 0 8px 18px -12px rgba(31,58,138,.25); }
+      .callout{ padding: .6rem .8rem; }
+      .pill{ padding: .3em .6em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title -->
+      <section data-background="pod" data-transition="fade">
+        <h1 class="brand-title blue">BEAM Pods</h1>
+        <p class="tagline">Structured, <span class="gold">AI‑powered</span> learning environments where small groups turn knowledge into <strong>real‑world impact</strong>.</p>
+        <div style="margin-top:2rem; display:flex; align-items:center; gap:1.2rem; justify-content:center">
+          <div class="logo-mark">
+            <div class="logo-beam"></div>
+            <div class="logo-sparks">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div>
+            <div class="pill">Build • Engage • Apply • Mentor</div>
+            <div class="byline" style="margin-top:.6rem">A Suffolk Sawyer Business School initiative</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Elevator Pitches -->
+      <section>
+        <section>
+          <h2>Elevator Pitch — Standard</h2>
+          <div class="highlight">
+            <p><strong>BEAM Pods are structured, AI‑powered learning environments that transform education into action.</strong> In small, collaborative groups, students, faculty, and community partners build knowledge, engage actively, apply learning to real‑world challenges, and grow through mentorship. With AI guiding personalization, collaboration, and insight, BEAM Pods go beyond traditional classrooms—turning ideas into impact for both learners and the community.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Elevator Pitch — Short & Punchy</h2>
+          <ul>
+            <li><strong>2‑liner:</strong> Structured, AI‑powered pods where small groups learn by doing and deliver community impact.</li>
+            <li><strong>3‑liner:</strong> Think small lab, big outcomes. AI personalizes the journey; mentors amplify growth; projects create real value.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Elevator Pitch — Proposal (½ page)</h2>
+          <div class="card">
+            <p>BEAM Pods are dynamic micro‑learning labs that combine the rigor of structured pedagogy with the adaptability of AI. Each pod (5–10 members) operates as an intimate hub where participants build foundational knowledge, engage through inquiry and debate, and apply insights to authentic problems drawn from local businesses and civic partners. AI supports facilitators with scaffolding, analytics, and personalization—ensuring equitable participation and deeper learning. The BEAM model bridges academia and practice, producing tangible outcomes: prototypes, playbooks, analyses, and community improvements. In short, BEAM Pods cultivate capable, ethical, and impact‑oriented graduates while strengthening Suffolk’s community mission.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- What are BEAM Pods -->
+      <section>
+        <h2>What are BEAM Pods?</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="blue">Definition</h3>
+            <p>Small, structured learning environments powered by AI, designed to move learners from <em>knowledge</em> to <em>action</em> to <em>impact</em>.</p>
+          </div>
+          <div class="card">
+            <h3 class="gold">Why it Works</h3>
+            <ul>
+              <li>Intimate scale → richer discussion & ownership</li>
+              <li>AI scaffolding → personalization & insight</li>
+              <li>Project‑driven → tangible outcomes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEAM Principles -->
+      <section>
+        <h2>The BEAM Principles</h2>
+        <div class="grid grid-4 grid-2" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="card"><h3>Build</h3><p>Foundations in AI, analytics, and management—clear scaffolds, shared vocabulary.</p></div>
+          <div class="card"><h3>Engage</h3><p>Inquiry, debate, and collaborative problem‑solving in a safe pod space.</p></div>
+          <div class="card"><h3>Apply</h3><p>Real projects with community, startup, or industry partners.</p></div>
+          <div class="card"><h3>Mentor</h3><p>Faculty & peer mentors guide reflection, ethics, and growth.</p></div>
+        </div>
+      </section>
+
+      <!-- How they work -->
+      <section>
+        <h2>How They Work</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Small Teams</h3>
+            <p>5–10 members for trust, accountability, and high‑quality discourse.</p>
+          </div>
+          <div class="card">
+            <h3>Theme‑Based</h3>
+            <p>AI for Small Business, Ethical AI, Smart Cities, Entrepreneurial Analytics, and more.</p>
+          </div>
+          <div class="card">
+            <h3>Project‑Driven</h3>
+            <p>Deliverables: prototypes, analyses, playbooks, or community impact initiatives.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Capabilities -->
+      <section>
+        <h2>AI‑Powered Capabilities</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <ul>
+              <li><strong>Personalized scaffolding</strong> — adaptive prompts, hints, and resources</li>
+              <li><strong>Facilitation support</strong> — agenda building, equitable talk‑time nudges</li>
+              <li><strong>Insight surfacing</strong> — syntheses, concept maps, and next‑step suggestions</li>
+            </ul>
+          </div>
+          <div class="card">
+            <ul>
+              <li><strong>Analytics</strong> — participation dashboards and learning evidence</li>
+              <li><strong>Ethical guardrails</strong> — bias checks, citation prompts, consent reminders</li>
+              <li><strong>Community link</strong> — translate findings into stakeholder‑ready briefs</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lifecycle -->
+      <section>
+        <h2>Pod Lifecycle</h2>
+        <div class="grid grid-3">
+          <div class="card"><h3>1. Kickoff</h3><p>Define scope, roles, norms, and success metrics; baseline survey.</p></div>
+          <div class="card"><h3>2. Explore & Frame</h3><p>AI‑assisted discovery, stakeholder mapping, and problem framing.</p></div>
+          <div class="card"><h3>3. Build & Test</h3><p>Rapid experiments, prototypes, or analyses with mentor feedback.</p></div>
+          <div class="card"><h3>4. Deliver</h3><p>Produce artifacts for partners: reports, tools, pilots, or trainings.</p></div>
+          <div class="card"><h3>5. Reflect</h3><p>Ethics, lessons learned, and transfer to next pod or course.</p></div>
+          <div class="card"><h3>6. Showcase</h3><p>Pod Expo: posters, demos, lightning talks; community recognition.</p></div>
+        </div>
+      </section>
+
+      <!-- Value props -->
+      <section>
+        <h2>Value Proposition</h2>
+        <div class="grid grid-3">
+          <div class="card"><h3 class="blue">For Students</h3><ul><li>Learn by doing</li><li>Portfolio‑ready outputs</li><li>Mentored growth</li></ul></div>
+          <div class="card"><h3 class="purple">For Faculty</h3><ul><li>Pedagogical structure</li><li>AI‑assisted facilitation</li><li>Evidence of learning</li></ul></div>
+          <div class="card"><h3 class="green">For Community</h3><ul><li>Real solutions</li><li>Sustained partnership</li><li>Ethical, data‑informed practice</li></ul></div>
+        </div>
+      </section>
+
+      <!-- Use cases -->
+      <section>
+        <h2>Sample Pods & Use‑Cases</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>AI for Small Business</h3>
+            <p>Diagnose workflows, design AI helpers, measure ROI for neighborhood shops.</p>
+          </div>
+          <div class="card">
+            <h3>Ethical AI in Practice</h3>
+            <p>Bias audits, fairness strategies, and stakeholder engagement playbooks.</p>
+          </div>
+          <div class="card">
+            <h3>Smart Cities & Civic Data</h3>
+            <p>Mobility, sustainability, and service‑delivery insights for Boston partners.</p>
+          </div>
+          <div class="card">
+            <h3>Entrepreneurial Analytics</h3>
+            <p>Customer discovery, experiments, dashboards, and go‑to‑market testing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Taglines -->
+      <section>
+        <h2>Taglines</h2>
+        <div class="grid grid-3">
+          <div class="card"><p><strong>“Think. Build. Impact.”</strong></p></div>
+          <div class="card"><p><strong>“Small pods. Big change.”</strong></p></div>
+          <div class="card"><p><strong>“Where knowledge meets action.”</strong></p></div>
+          <div class="card"><p><strong>“Structured learning. AI‑powered results.”</strong></p></div>
+          <div class="card"><p><strong>“From idea to impact—together.”</strong></p></div>
+          <div class="card"><p><strong>“Bridging classroom and community.”</strong></p></div>
+        </div>
+      </section>
+
+      <!-- Visual Identity -->
+      <section>
+        <h2>Visual Identity</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Colors</h3>
+            <ul class="muted">
+              <li><span class="pill" style="background:var(--beam-gold)">Beam Gold</span></li>
+              <li><span class="pill" style="background:var(--pod-blue)">Pod Blue</span></li>
+              <li><span class="pill" style="background:var(--growth-green)">Growth Green</span></li>
+              <li><span class="pill" style="background:var(--accent-purple)">Accent Purple</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Typography</h3>
+            <p><strong>Montserrat</strong> for headings; <strong>Poppins</strong> for body. Clean, modern, and accessible.</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:1rem">
+          <p><strong>Logo Concept:</strong> Circular “pod” with radiant gold beam and colorful sparks—signaling insight, collaboration, and outward impact.</p>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section>
+        <h2>Call to Action</h2>
+        <ul>
+          <li>Launch 3 pilot pods next term (Small Business, Ethical AI, Civic Data).</li>
+          <li>Recruit mentors & partners; confirm deliverables.</li>
+          <li>Set up AI facilitation + analytics; define success metrics.</li>
+          <li>Host a <strong>BEAM Expo</strong> to showcase outcomes and invite new partners.</li>
+        </ul>
+        <p class="tagline" style="margin-top:1rem"><em>Let’s turn ideas into impact—one pod at a time.</em></p>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="ribbon">BEAM Pods</div>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      transition: 'slide',
+      slideNumber: true,
+      controls: true,
+      controlsLayout: 'edges',
+      controlsTutorial: true,
+      progress: true,
+      touch: true,
+      center: true,
+      width: 1280,
+      height: 720,
+      margin: 0.06,
+      // Improve small‑screen rendering by reducing the view distance (lighter DOM)
+      viewDistance: 2,
+      mobileViewDistance: 1
+    });
+  </script>
+</body>
+</html>
